@@ -1,0 +1,22 @@
+# Ma Maison Sereine
+
+Application web progressive (PWA) en français, pensée pour un quotidien familial chargé.
+
+## Ce que contient cette première version
+- Photo prise depuis le téléphone et aperçu local.
+- Missions courtes guidées par pièce et durée.
+- Listes de routine, linge et désencombrement.
+- Cases cochées enregistrées localement sur l'appareil.
+- Fonctionnement hors ligne après première visite (selon le navigateur).
+
+## Limite importante
+Cette version ne réalise pas encore d'analyse automatique par IA de la photo. Elle utilise la pièce sélectionnée pour proposer une séquence de rangement. Pour une analyse réellement visuelle, il faut connecter un service d'IA avec une clé/API et vérifier les coûts et la confidentialité. Ne pas publier une clé secrète dans le code côté navigateur.
+
+## Installer sur iPhone
+Il faut d'abord publier le dossier sur un hébergement HTTPS (par exemple GitHub Pages).
+1. Créer un dépôt GitHub et y déposer tous les fichiers de ce dossier.
+2. Dans Settings > Pages, choisir le déploiement depuis la branche principale et le dossier racine.
+3. Ouvrir l'adresse HTTPS fournie dans Safari sur l'iPhone.
+4. Appuyer sur Partager > Sur l'écran d'accueil > Ajouter.
+
+Le dossier peut aussi être testé sur ordinateur en ouvrant index.html, mais l'installation PWA nécessite un hébergement HTTPS.

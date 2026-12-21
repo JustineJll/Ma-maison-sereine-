@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#e9eee5"><meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192.png">
+<title>Ma Maison Sereine</title>
+<style>
+:root{--bg:#f7f5ef;--card:#fffefa;--ink:#35443b;--muted:#758078;--sage:#dfe8dc;--green:#59745f;--line:#e7e5dc}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+header{padding:24px 20px 16px;background:linear-gradient(145deg,#e9eee5,#f7f5ef);border-radius:0 0 28px 28px}
+h1{font-size:27px;margin:0 0 5px}h2{font-size:19px;margin:0 0 12px}p{line-height:1.45;color:var(--muted);margin:7px 0}
+main{padding:16px;max-width:680px;margin:auto;padding-bottom:90px}
+.tabs{display:flex;gap:7px;overflow:auto;margin:14px 0}.tab{border:1px solid var(--line);background:#fffefa;border-radius:20px;padding:10px 13px;white-space:nowrap;color:var(--ink)}.tab.active{background:var(--green);color:white}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px;margin:12px 0;box-shadow:0 3px 12px #35443b08}
+button,.button{border:0;border-radius:14px;background:var(--green);color:white;padding:13px 16px;font-weight:650;font-size:15px;cursor:pointer}
+button.secondary{background:var(--sage);color:var(--ink)}button:disabled{opacity:.45}
+.big{width:100%;padding:16px;font-size:16px}
+input[type=file]{display:none}.photo{width:100%;max-height:300px;object-fit:cover;border-radius:14px;margin-top:12px;display:none}
+.task{display:flex;gap:11px;align-items:flex-start;padding:12px 0;border-bottom:1px solid var(--line)}.task:last-child{border:0}.task input{width:21px;height:21px;accent-color:var(--green);flex-shrink:0}
+.pill{display:inline-block;background:var(--sage);border-radius:20px;padding:5px 9px;font-size:12px;color:var(--green);font-weight:650}
+.progress{height:9px;background:#e8e9e1;border-radius:10px;overflow:hidden}.progress span{height:100%;display:block;background:var(--green);width:0}
+.hidden{display:none!important}.mission{font-size:19px;font-weight:700;line-height:1.4;margin:12px 0}
+textarea,select{width:100%;border:1px solid var(--line);border-radius:12px;padding:12px;background:white;color:var(--ink);font:inherit}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:12px}
+</style></head>
+<body>
+<header><div class="pill">TON COACH MAISON FAMILIAL</div><h1>Ma Maison Sereine 🌿</h1><p>Une petite étape à la fois. Ta maison n'a pas besoin d'être parfaite.</p></header>
+<main>
+<div class="tabs">
+<button class="tab active" data-tab="photo">📸 Ma pièce</button><button class="tab" data-tab="jour">☀️ Aujourd'hui</button><button class="tab" data-tab="linge">👕 Linge</button><button class="tab" data-tab="tri">📦 Désencombrer</button>
+</div>
+<section id="photo">
+<div class="card"><h2>Photographier mon espace</h2><p>Prends une photo de la zone que tu souhaites ranger. Évite d'inclure des visages ou des documents personnels.</p>
+<label class="button big" for="photoInput">📷 Prendre une photo / choisir une image</label><input id="photoInput" type="file" accept="image/*" capture="environment"><img id="preview" class="photo" alt="Aperçu de la pièce">
+<div id="photoActions" class="hidden"><p><label for="room">Quelle pièce ?</label><select id="room"><option>Salon</option><option>Cuisine</option><option>Entrée</option><option>Chambre parentale</option><option>Chambre des enfants</option><option>Salle de bain</option><option>Buanderie</option><option>Autre espace</option></select></p>
+<p><label for="duration">Combien de temps as-tu ?</label><select id="duration"><option value="5">5 minutes</option><option value="10" selected>10 minutes</option><option value="15">15 minutes</option></select></p>
+<button class="big" id="startGuide">Me guider maintenant</button></div></div>
+<div class="card hidden" id="guide"><span class="pill" id="stepCount">MISSION 1</span><div class="mission" id="stepText"></div><p id="stepHint"></p><div class="progress"><span id="stepProgress"></span></div><p><button id="nextStep" class="big">C'est fait, étape suivante →</button></p><button id="restart" class="secondary">Recommencer cette mission</button></div>
+<div class="card"><h2>Comment fonctionne le guidage photo ?</h2><p>Cette première version prépare une mission courte selon la pièce et le temps disponible. Elle ne reconnaît pas encore automatiquement les objets de la photo : pour une analyse visuelle personnalisée, tu peux joindre la photo à ChatGPT et lui demander de te donner une seule action à la fois.</p></div>
+</section>
+<section id="jour" class="hidden"><div class="card"><h2>Ma routine légère</h2><p>Choisis seulement ce qui est réaliste aujourd'hui, surtout après une journée d'accueil.</p><div id="daily"></div></div></section>
+<section id="linge" class="hidden"><div class="card"><h2>Mon circuit du linge</h2><p>Tu peux cocher les étapes au fur et à mesure.</p><div id="laundry"></div></div></section>
+<section id="tri" class="hidden"><div class="card"><h2>Un mini-tri sans pression</h2><p>Une seule petite zone. Les objets auxquels tu tiens ou dont tu n'es pas sûre peuvent rester.</p><div id="declutter"></div></div></section>
+<footer>Ma Maison Sereine · Tes progrès sont enregistrés sur cet appareil.</footer>
+</main>
+<script>
+const missions={
+"Salon":[["Ramasse uniquement les déchets visibles et mets-les à la poubelle.","Ne touche pas encore aux objets qui demandent une décision."],["Rassemble les jouets dans un panier.","Tu pourras les trier plus tard, l'objectif est juste de dégager le sol."],["Rassemble les vêtements et textiles dans un panier de linge.","Ne commence pas à plier maintenant."],["Dégage une seule surface : table basse ou meuble TV.","Remets chaque objet à sa place si elle est évidente."],["Termine en libérant un passage au sol.","Arrête-toi quand le temps est écoulé."]],
+"Cuisine":[["Jette les déchets et emballages visibles.","Un seul tour de pièce."],["Rassemble la vaisselle près de l'évier ou dans le lave-vaisselle.","Pas besoin de nettoyer toute la cuisine."],["Dégage un seul plan de travail.","Range seulement ce qui a une place évidente."],["Essuie rapidement la surface libérée.","Cinq minutes suffisent."],["Vérifie qu'un passage est dégagé.","Le reste attendra." ]],
+"Entrée":[["Rassemble les chaussures par paire.","Ne garde à portée que celles utilisées souvent."],["Accroche les manteaux et sacs à leur place.","Mets à part ce qui n'a pas de place."],["Ramasse les papiers et courriers en une pile.","Ne les trie pas maintenant."],["Libère le sol et le passage.","Un panier temporaire est autorisé."],["Choisis un petit objet à remettre à sa place.","Mission terminée."]],
+"Chambre parentale":[["Ramasse les vêtements au sol.","Sépare simplement sale et à remettre."],["Dégage la table de nuit.","Garde seulement l'essentiel."],["Fais le lit ou replie la couette.","Pas besoin de rangement profond."],["Rassemble les objets sans place dans un panier à traiter plus tard.","Ne prends aucune décision difficile."],["Libère un passage au sol.","Tu peux t'arrêter ici."]],
+"Chambre des enfants":[["Ramasse les déchets et petits papiers.","Laisse les jouets en place pour l'instant."],["Rassemble les vêtements sales dans le panier.","Demande aux enfants de participer s'ils le peuvent."],["Range les jouets dans leur bac habituel.","Pas de tri aujourd'hui."],["Dégage un petit espace de jeu ou de passage.","La sécurité d'abord."],["Choisis un livre ou jouet à remettre à sa place.","Bravo, c'est suffisant."]],
+"Salle de bain":[["Rassemble les vêtements et serviettes sales.","Direction le panier à linge."],["Range les produits qui traînent.","Ne garde sur le lavabo que le nécessaire."],["Jette les emballages vides.","Ne trie pas les produits aujourd'hui."],["Essuie le lavabo et le robinet.","Une seule surface."],["Replace les serviettes propres si besoin.","Termine ici."]],
+"Buanderie":[["Rassemble le linge sale par catégorie.","Ne lance qu'une machine adaptée."],["Vérifie si une machine propre attend d'être étendue.","Priorité au linge humide."],["Plie seulement cinq pièces de linge.","Tu n'as pas à vider toute la pile."],["Range un petit tas dans les chambres concernées.","Les enfants peuvent ranger leurs vêtements accessibles."],["Dégage le dessus d'une machine ou un panier.","Mission accomplie."]]
+};
+const dailyTasks=["Aérer une pièce 5 minutes","Lancer ou étendre une machine si nécessaire","Dégager l'évier ou le lave-vaisselle","Faire un rangement de 5 minutes avec les enfants","Préparer les affaires du lendemain","S'accorder un vrai temps de pause"];
+const laundryTasks=["Trier le linge sale","Lancer une machine","Étendre / mettre au sèche-linge","Plier 5 à 10 pièces","Ranger le linge dans les bonnes chambres","Vider un panier de linge propre"];
+const triTasks=["Choisir un seul tiroir ou une petite étagère","Faire une pile « je garde »","Mettre les dons évidents de côté","Créer une boîte « à réfléchir » pour les objets hésitants","Arrêter après 10 minutes"];
+function renderChecks(id,items,key){let el=document.getElementById(id);el.innerHTML="";items.forEach((s,i)=>{let k=key+i;let row=document.createElement("label");row.className="task";row.innerHTML=`<input type="checkbox" data-key="${k}"><span>${s}</span>`;let cb=row.querySelector("input");cb.checked=localStorage.getItem(k)==="1";cb.onchange=()=>localStorage.setItem(k,cb.checked?"1":"0");el.append(row)})}
+renderChecks("daily",dailyTasks,"d");renderChecks("laundry",laundryTasks,"l");renderChecks("declutter",triTasks,"t");
+document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>{document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("active",x===b));["photo","jour","linge","tri"].forEach(x=>document.getElementById(x).classList.toggle("hidden",x!==b.dataset.tab))});
+let chosen=[],step=0;const input=document.getElementById("photoInput"),preview=document.getElementById("preview");
+input.onchange=()=>{let f=input.files[0];if(!f)return;preview.src=URL.createObjectURL(f);preview.style.display="block";document.getElementById("photoActions").classList.remove("hidden");document.getElementById("guide").classList.add("hidden")};
+document.getElementById("startGuide").onclick=()=>{let room=document.getElementById("room").value;chosen=(missions[room]||missions["Salon"]).slice(0,Math.max(1,Math.min(5,Math.ceil(Number(document.getElementById("duration").value)/3))));step=0;document.getElementById("guide").classList.remove("hidden");showStep();};
+function showStep(){let [a,b]=chosen[step];document.getElementById("stepCount").textContent=`MISSION ${step+1} / ${chosen.length}`;document.getElementById("stepText").textContent=a;document.getElementById("stepHint").textContent=b;document.getElementById("stepProgress").style.width=((step+1)/chosen.length*100)+"%";document.getElementById("nextStep").textContent=step===chosen.length-1?"Terminer ma mission ✓":"C'est fait, étape suivante →"}
+document.getElementById("nextStep").onclick=()=>{if(step<chosen.length-1){step++;showStep()}else{document.getElementById("stepText").textContent="Bravo ! Tu as avancé, même un petit peu. ❤️";document.getElementById("stepHint").textContent="Tu peux t'arrêter là. Le repos fait partie du programme.";document.getElementById("nextStep").classList.add("hidden")}};
+document.getElementById("restart").onclick=()=>{step=0;document.getElementById("nextStep").classList.remove("hidden");showStep()};
+if("serviceWorker"in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));
+</script></body></html>
