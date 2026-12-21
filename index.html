@@ -34,7 +34,8 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:12px}
 </div>
 <section id="photo">
 <div class="card"><h2>Photographier mon espace</h2><p>Prends une photo de la zone que tu souhaites ranger. Évite d'inclure des visages ou des documents personnels.</p>
-<label class="button big" for="photoInput">📷 Prendre une photo / choisir une image</label><input id="photoInput" type="file" accept="image/*" capture="environment"><img id="preview" class="photo" alt="Aperçu de la pièce">
+<label class="button big" for="photoInput">📷 Prendre une photo / choisir une image</label>
+<input id="photoInput" type="file" accept="image/*" capture="environment" style="display:none"><img id="preview" class="photo" alt="Aperçu de la pièce">
 <div id="photoActions" class="hidden"><p><label for="room">Quelle pièce ?</label><select id="room"><option>Salon</option><option>Cuisine</option><option>Entrée</option><option>Chambre parentale</option><option>Chambre des enfants</option><option>Salle de bain</option><option>Buanderie</option><option>Autre espace</option></select></p>
 <p><label for="duration">Combien de temps as-tu ?</label><select id="duration"><option value="5">5 minutes</option><option value="10" selected>10 minutes</option><option value="15">15 minutes</option></select></p>
 <button class="big" id="startGuide">Me guider maintenant</button></div></div>
